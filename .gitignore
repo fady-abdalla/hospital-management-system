@@ -1,0 +1,9 @@
+out/
+out-test/
+bin/
+*.class
+.idea/
+*.iml
+.project
+.classpath
+data/
