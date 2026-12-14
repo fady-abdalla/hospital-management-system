@@ -22,7 +22,7 @@ Admin staff, doctors, nurses, medical managers and patients each get their own m
 - OOP: inheritance (each role extends `User`), polymorphism (menus come from `getMenuOptions()`), a generic `BaseService<T>` for CRUD
 - Text-file storage only, as the assignment required
 - No third-party libraries: charts drawn with Java2D, translation with `ResourceBundle`
-- Automated checks for access control, data integrity and role workflows
+- Automated checks for access control, data integrity and role workflows (415 checks in `test/`)
 
 ## Screenshots
 | Hospital overview | Emergency triage |
@@ -33,7 +33,41 @@ Admin staff, doctors, nurses, medical managers and patients each get their own m
 | **Patient journey** | **Assistant in Chinese** |
 | ![](screenshots/05-journey.png) | ![](screenshots/06-assistant-chinese.png) |
 
-More in [`screenshots`](screenshots).
+More in [`screenshots`](screenshots). UML class and use case diagrams are in [`docs/diagrams`](docs/diagrams).
+
+## Project layout
+```
+src/com/hms/
+  Main.java        entry point
+  model/           users, patients, appointments, beds, bills and other domain classes
+  service/         business logic and the generic BaseService<T>
+  gui/             login, main window, one panel per screen, theme
+  report/          analytical reports and charts
+  chatbot/         hospital assistant
+  i18n/            English, Malay and Chinese text
+  util/            file storage and the demo data seeder
+test/com/hms/test/ automated checks
+docs/diagrams/     UML diagrams
+```
+
+## How to run
+Needs JDK 8 or newer. From the project folder:
+
+```bash
+javac -encoding UTF-8 -d out $(find src -name "*.java")
+cp src/com/hms/i18n/*.properties out/com/hms/i18n/
+java -cp out com.hms.util.DemoDataSeeder --force   # optional: builds a full demo dataset in ./data
+java -cp out com.hms.Main
+```
+
+On first start with no data, the system creates an admin account (`admin` / `admin123`) so you can sign in.
+
+To run the tests:
+
+```bash
+javac -encoding UTF-8 -cp out -d out-test $(find test -name "*.java")
+java -cp out:out-test com.hms.test.RunAllTests
+```
 
 ## Team
 Group project for the OODJ module at APU. Built by Fady Mohamed and teammates.
