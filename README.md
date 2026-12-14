@@ -33,7 +33,7 @@ Admin staff, doctors, nurses, medical managers and patients each get their own m
 | **Patient journey** | **Assistant in Chinese** |
 | ![](screenshots/05-journey.png) | ![](screenshots/06-assistant-chinese.png) |
 
-More in [`screenshots`](screenshots). A step-by-step demo for each role is in [`docs/DEMO-SCENARIOS.md`](docs/DEMO-SCENARIOS.md), and the access-control design is in [`docs/RBAC-CHANGES.md`](docs/RBAC-CHANGES.md).
+More in [`screenshots`](screenshots).
 
 ## Team
 Group project for the OODJ module at APU. Built by Fady Mohamed and teammates.
